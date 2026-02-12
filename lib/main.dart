@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'utils/router.dart';
 
 void main() {
   runApp(const ProviderScope(child: MuaManagerApp()));
@@ -10,7 +11,7 @@ class MuaManagerApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MaterialApp.router(
       title: 'MUA Manager',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
@@ -20,11 +21,7 @@ class MuaManagerApp extends StatelessWidget {
           brightness: Brightness.light,
         ),
       ),
-      home: const Scaffold(
-        body: Center(
-          child: Text('MUA Manager - Coming Soon'),
-        ),
-      ),
+      routerConfig: router,
     );
   }
 }
